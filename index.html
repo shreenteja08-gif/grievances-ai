@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrievanceAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>GrievanceAI</h2>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Submit Grievance</a>
+            <a href="#">Track Status</a>
+            <a href="#">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Your Voice Matters!</h1>
+            <h2>Welcome to GrievanceAI</h2>
+            <p>
+                An intelligent platform to submit,
+                manage and track your grievances.
+            </p>
+
+            <a href="#submit">
+                <button>Submit a Grievance</button>
+            </a>
+            <button class="secondary">Track Your Complaint</button>
+        </section>
+    </main>
+
+    <section class="form-section" id="submit">
+
+        <h2>Submit Your Grievance</h2>
+        <p>Tell us about your problem. We are here to help.</p>
+
+        <form>
+            <input type="text" placeholder="Your Name" required>
+
+            <input type="email" placeholder="Your Email" required>
+
+            <select required>
+                <option value="">Select Category</option>
+                <option>Education</option>
+                <option>Public Services</option>
+                <option>Infrastructure</option>
+                <option>Other</option>
+            </select>
+
+            <textarea placeholder="Describe your grievance..." required></textarea>
+
+            <button type="submit">Submit Complaint</button>
+            <div class="voice-section">
+                <label for="voiceMessage">Record or upload a voice message:</label>
+                <input type="file" id="voiceMessage" accept="audio/*">
+            </div>
+            <button type="button" id="recordBtn">🎤 Start Recording</button>
+
+            <button type="button" id="stopBtn" disabled>⏹ Stop Recording</button>
+
+            <audio id="audioPlayback" controls></audio>
+        </form>
+
+    </section>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
